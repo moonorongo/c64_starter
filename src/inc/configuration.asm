@@ -18,4 +18,8 @@
 .const CHAR_ROM_VISIBLE = %000
 .const IO_AREA_VISIBLE  = %100
 
+/* 
+    Memoria disponible: 60kb 
+    toda la memoria menos $D000-$DFFF, que son los registros necesarios (4kb)
+*/
 .const CONFIGURED_MEMORY = DISABLED_BASIC_AND_KERNAL | IO_AREA_VISIBLE
