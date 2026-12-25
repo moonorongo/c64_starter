@@ -1,7 +1,10 @@
 #importonce 
 
+// Los registros del VIC siempre estan mapeados en $D000-$D3FF (area de I/O),
+// independientemente del banco de memoria seleccionado.
 .const BASE_VIC = $d000
-.const BASE_VIC_BANK = $0 // $c000 // BASE memory for BANK 0
+// Base en CPU del banco 1 de VIC ($4000-$7FFF).
+.const BASE_VIC_BANK = $4000
 
 
 // VIC REGISTERS
@@ -52,5 +55,6 @@
 .const JOYSTICK_2 = $DC00
 .const JOYSTICK_1 = $DC01 
 
-// CIA2 port A: bits 0-1 seleccionan el banco VIC (%11 = banco 0, $0000-$3FFF)
+// CIA2 port A: bits 0-1 seleccionan el banco VIC
+// (%11 = banco 0, %10 = banco 1, %01 = banco 2, %00 = banco 3)
 .const CIA2_PORT_A_DD00 = $DD00

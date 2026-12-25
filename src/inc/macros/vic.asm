@@ -45,10 +45,60 @@
   sta VIC_IRQ_ENABLE_D01A
 }
 
-// Selecciona el banco 0 de VIC ($0000-$3FFF) mediante CIA2 $DD00.
-.macro select_vic_bank_0() {
+// Selecciona el banco 1 de VIC ($4000-$7FFF) mediante CIA2 $DD00.
+// Bits 0-1 de $DD00: %11 = banco 0, %10 = banco 1, %01 = banco 2, %00 = banco 3.
+
+/* 
+  Grafico ASCII de memoria (C64, configuracion actual)
+  $01 = $35: BASIC y KERNAL fuera -> RAM en $A000-$BFFF y $E000-$FFFF.
+             CHAREN=1 -> I/O visible en $D000-$DFFF.
+  VIC-II: banco 1 ($4000-$7FFF); registros siempre en $D000-$D3FF.
+
+  $FFFF +--------------------------------------+ -------------------
+        | $E000-$FFFF  RAM 8 KB                | KERNAL desactivada
+  $E000 +--------------------------------------+
+        | $D000-$DFFF  I/O 4 KB (registros)    | no es RAM general
+        |   $D000-$D3FF  VIC-II (registros)    |
+        |   $D400-$D7FF  SID                   |
+        |   $D800-$DBFF  Color RAM             |
+        |   $DC00-$DCFF  CIA1                  |
+        |   $DD00-$DDFF  CIA2 (banco VIC)      |
+        |   $DE00-$DFFF  Expansion             |
+  $D000 +--------------------------------------+
+        | $C000-$CFFF  RAM 4 KB                |
+  $C000 +--------------------------------------+
+        | $A000-$BFFF  RAM 8 KB                | BASIC desactivada
+  $A000 +--------------------------------------+
+        | $8000-$9FFF  RAM 8 KB                |
+  $8000 +--------------------------------------+ ===================
+        | $4000-$7FFF  RAM 16 KB = VIC bank 1  | zona usada por VIC-II
+        |   $4400-$47E7  pantalla (1000 B)     | (RAM accesible por
+        |   $47F8-$47FF  punteros de sprites   |  CPU y por VIC)
+  $4000 +--------------------------------------+ ===================
+        | $0000-$3FFF  RAM 16 KB               |
+        |   $0000-$00FF  Zero Page             |
+        |   $0100-$01FF  Stack                 |
+        |   $0200-$3FFF  programa y datos      |
+  $0000 +--------------------------------------+ -------------------
+
+  Resumen CPU: 64 KB direccionables = 60 KB RAM visible + 4 KB I/O.
+  La RAM bajo $D000-$DFFF existe, pero queda oculta mientras I/O este activo.
+  RAM visible: $0000-$3FFF (16 KB) + $4000-$7FFF (16 KB VIC bank 1)
+               + $8000-$9FFF (8 KB) + $A000-$BFFF (8 KB)
+               + $C000-$CFFF (4 KB) + $E000-$FFFF (8 KB) = 60 KB.
+
+
+  Mapa de memoria en Banco 1 ($4000–$7FFF)
+
+  Dirección       Tamaño          Uso Notas de hardware
+  $4000 – $5FFF   8.000 bytes     Bitmap  Offset $0000 del banco ($D018 bit 3 = 0).
+  $6000 – $63E7   1.000 bytes     Screen RAM (colores de celda)   Offset $2000 del banco ($D018 bits 7–4 = 8).
+  $63F8 – $63FF   8 bytes         Punteros de Sprites (0 a 7) Últimos 8 bytes de la Screen RAM.
+  $6400 – $7FFF   7.168 bytes     Datos de Sprites    Bloques de 64 bytes ($40). Índices válidos: 144 ($90) a 255 ($FF).               
+*/
+.macro select_vic_bank_1() {
   lda CIA2_PORT_A_DD00
   and #%11111100
-  ora #%00000011
+  ora #%00000010
   sta CIA2_PORT_A_DD00
 }

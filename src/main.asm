@@ -1,5 +1,5 @@
-// BUILD AND RUN = F6
-// C64 DEBUGGEER = Shift F6
+// BUILD AND RUN = CTRL F5
+// C64 DEBUGGEER = F5
 
 #import "inc/constants.asm" 
 #import "inc/pointers.asm" 
@@ -17,8 +17,8 @@ main:
   disable_cia_interrupts()
   memory_configuration()
 
-  // Banco 0 de VIC y modo texto por defecto
-  select_vic_bank_0()
+  // Banco 1 de VIC y modo texto por defecto
+  select_vic_bank_1()
   set_text_mode()
 
   // Tick de frame en vblank
@@ -46,7 +46,7 @@ main:
 main_loop:
   // codigo desincronizado con el raster
   // Debug visual opcional: descomenta para ver el tick cambiando el borde
-  // inc VIC_BACKGROUND_D020
+  inc VIC_BACKGROUND_D020
 
 
   lda frame_counter
@@ -77,7 +77,7 @@ intcode:
   inc frame_counter
 
   // Debug visual opcional: descomenta para ver el tick cambiando el fondo
-  // inc VIC_BACKGROUND_D021
+  inc VIC_BACKGROUND_D021
 
   restore_status_registers()
   rti
@@ -105,8 +105,16 @@ update_sprites:
 play_music:
   rts
 
+// HASTA ACA TENEMOS 16 KB PARA COMPLETAR
+
+* = $6400 "SPRITE DATA"
+
+
+#import "sprites/main_character.asm" 
+
 
 // includes
 #import "inc/macros/config.asm" 
 #import "inc/macros/vic.asm" 
 #import "inc/macros/interrupts.asm" 
+
