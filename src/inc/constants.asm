@@ -52,7 +52,6 @@
 .const VIC_MEMORY_D018 = BASE_VIC + $18       // base de video matrix y bitmap/char
 .const VIC_IRQ_STATUS_D019 = BASE_VIC + $19   // flags de IRQ del VIC (write 1 para limpiar)
 .const VIC_IRQ_ENABLE_D01A = BASE_VIC + $1A   // mascara de IRQs del VIC
-.const VIC_BORDER_D020 = BASE_VIC + $20
 .const VIC_BACKGROUND_D021 = BASE_VIC + $21
 .const VIC_BACKGROUND_D020 = BASE_VIC + $20
 
@@ -65,13 +64,6 @@
 .const VIC_SPRITE_MC2_D026 = BASE_VIC + $26
 .const VIC_SPRITE_0_COLOR_D027 = BASE_VIC + $27
 .const VIC_SPRITE_1_COLOR_D028 = BASE_VIC + $28
-
-// C64 color palette
-.const COLOR_BLACK = $00
-.const COLOR_WHITE = $01
-.const COLOR_BLUE = $06
-.const COLOR_YELLOW = $07
-
 
 // INPUT
 .const JOYSTICK_2 = $DC00

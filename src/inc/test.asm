@@ -34,17 +34,17 @@ sta VIC_SPRITE_X_MSB_D010
 sta VIC_SPRITE_PRIORITY_D01B
 
 // Colores compartidos del modo multicolor.
-lda #COLOR_YELLOW
+lda #YELLOW
 sta VIC_SPRITE_MC1_D025
 
-lda #COLOR_BLUE
+lda #WHITE
 sta VIC_SPRITE_MC2_D026
 
 // Color individual de cada sprite.
-lda #COLOR_BLACK
+lda #BLACK
 sta VIC_SPRITE_0_COLOR_D027  // sprite 0 monocromo: negro
 
-lda #COLOR_WHITE
+lda #BLUE
 sta VIC_SPRITE_1_COLOR_D028  // sprite 1 multicolor: blanco
 
 // Solo el sprite 1 usa modo multicolor (bit 1 de $D01C).
