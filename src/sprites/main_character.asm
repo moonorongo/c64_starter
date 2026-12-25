@@ -1,13 +1,3 @@
-/*
-// 16 sprites generated with spritemate on 12/24/2026, 11:26:45 am
-// byte 64 of each sprite contains multicolor (high nibble) & color (low nibble) information
-
-lda #$07 // sprite multicolor 1
-sta $d025
-lda #$06 // sprite multicolor 2
-sta $d026
-*/
-
 // sprite 1 / multicolor / color: $01
 sprite1:
 .byte $00,$14,$00,$00,$55,$00,$00,$55
@@ -29,7 +19,7 @@ sprite2:
 .byte $01,$00,$00,$06,$00,$00,$9a,$00
 .byte $01,$40,$00,$00,$06,$00,$03,$04
 .byte $00,$01,$c6,$00,$00,$1c,$00,$00
-
+/*
 // sprite 3 / multicolor / color: $01
 sprite3:
 .byte $00,$10,$00,$00,$50,$00,$01,$64
@@ -183,3 +173,4 @@ sprite16:
 .byte $00,$00,$00,$00,$80,$00,$00,$00
 .byte $00,$00,$00,$00,$00,$00,$00,$03
 .byte $00,$00,$07,$00,$01,$c0,$00,$00
+*/

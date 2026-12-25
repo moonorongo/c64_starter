@@ -12,34 +12,8 @@
 BasicUpstart2(main)
 
 main:
-  sei
-
-  disable_cia_interrupts()
-  memory_configuration()
-
-  // Banco 1 de VIC y modo texto por defecto
-  select_vic_bank_1()
-  set_text_mode()
-
-  // Tick de frame en vblank
-  set_raster_line(FRAME_INTERRUPT_LINE)
-
-  set_irq_vector(intcode)
-  set_nmi_vector(nmi_handler)
-
-  // Estado inicial del game loop
-  lda #0
-  sta frame_counter
-  sta last_frame
-
-  // Limpiar cualquier flag pendiente del VIC antes de habilitar IRQs
-  lda #$01
-  sta VIC_IRQ_STATUS_D019
-
-  enable_raster_irq()
-
-  cli
-
+#import "inc/init.asm" 
+#import "inc/test.asm"
 
 // Bucle principal: la IRQ solo marca el tick de frame.
 // La logica del juego corre aqui, con las interrupciones activas.
@@ -47,7 +21,6 @@ main_loop:
   // codigo desincronizado con el raster
   // Debug visual opcional: descomenta para ver el tick cambiando el borde
   inc VIC_BACKGROUND_D020
-
 
   lda frame_counter
   cmp last_frame
@@ -61,6 +34,8 @@ main_loop:
   jsr play_music
 
   jmp main_loop
+
+
 
 
 // Interrupt code for FRAME_INTERRUPT_LINE
@@ -77,7 +52,7 @@ intcode:
   inc frame_counter
 
   // Debug visual opcional: descomenta para ver el tick cambiando el fondo
-  inc VIC_BACKGROUND_D021
+  // inc VIC_BACKGROUND_D021
 
   restore_status_registers()
   rti
