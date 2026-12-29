@@ -67,7 +67,13 @@
 
 // INPUT
 .const JOYSTICK_2 = $DC00
-.const JOYSTICK_1 = $DC01 
+.const JOYSTICK_1 = $DC01
+
+// CIA1: puertos y registros de direccion (matriz de teclado)
+.const CIA1_PORT_A_DC00 = $DC00
+.const CIA1_PORT_B_DC01 = $DC01
+.const CIA1_DDR_A_DC02 = $DC02
+.const CIA1_DDR_B_DC03 = $DC03
 
 // CIA2 port A: bits 0-1 seleccionan el banco VIC
 // (%11 = banco 0, %10 = banco 1, %01 = banco 2, %00 = banco 3)
