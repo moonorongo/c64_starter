@@ -13,14 +13,14 @@ BasicUpstart2(main)
 
 main:
 #import "inc/init.asm" 
-#import "inc/test.asm"
+#import "inc/init_main_character.asm"
 
 // Bucle principal: la IRQ solo marca el tick de frame.
 // La logica del juego corre aqui, con las interrupciones activas.
 main_loop:
   // codigo desincronizado con el raster
   // Debug visual opcional: descomenta para ver el tick cambiando el borde
-  inc VIC_BACKGROUND_D020
+  // inc VIC_BACKGROUND_D020
 
   lda frame_counter
   cmp last_frame
@@ -28,10 +28,10 @@ main_loop:
   sta last_frame
 
   // codigo sincronizado con el raster
-  jsr read_input
-  jsr update_game
-  jsr update_sprites
-  jsr play_music
+  #import "inc/read_input.asm"
+  #import "inc/update_game.asm"
+  #import "inc/update_sprites.asm"
+  #import "inc/play_music.asm"
 
   jmp main_loop
 
@@ -64,27 +64,9 @@ nmi_handler:
   rti
 
 
-// ---------------------------------------------------------------------------
-// Stubs de la logica del juego (un tick por frame, 50 Hz en PAL)
-// ---------------------------------------------------------------------------
-
-read_input:
-  rts
-
-update_game:
-  rts
-
-update_sprites:
-  rts
-
-play_music:
-  rts
-
 // HASTA ACA TENEMOS 16 KB PARA COMPLETAR
 
 * = $6400 "SPRITE DATA"
-
-
 #import "sprites/main_character.asm" 
 
 

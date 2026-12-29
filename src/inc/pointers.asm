@@ -1,13 +1,7 @@
 #importonce
-
-// usado para indicar que ocurrio una interrupcion de pantalla
-.const loop_flag = $02
-
-// contador global generico, util para disparar eventos cada n veces
-.const global_counter = $03
-
-// status_flag
-.const status_flag = $04
+// variable de estado del personaje principal
+.const main_character_status_movement = $04
+.const main_character_status_animation = $05
 
 // contador de frames incrementado por la IRQ de raster (tick a 50 Hz en PAL)
 .const frame_counter = $FB

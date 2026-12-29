@@ -1,4 +1,5 @@
-// sprite 1 / multicolor / color: $06
+
+// sprite 1 / multicolor / izquierda frame 1
 sprite1:
 .byte $00,$14,$00,$00,$55,$00,$00,$55
 .byte $00,$01,$55,$00,$01,$55,$00,$01
@@ -9,7 +10,7 @@ sprite1:
 .byte $00,$e8,$00,$00,$ac,$00,$00,$a6
 .byte $00,$00,$08,$00,$00,$00,$00,$86
 
-// sprite 2 / singlecolor / color: $00
+// sprite 2 / singlecolor (mask de sprite 1) / izquierda frame 1
 sprite2:
 .byte $00,$e3,$00,$01,$8d,$80,$01,$dc
 .byte $80,$00,$01,$c0,$01,$99,$c0,$04
@@ -20,7 +21,7 @@ sprite2:
 .byte $01,$40,$00,$00,$06,$00,$03,$04
 .byte $00,$01,$c6,$00,$00,$1c,$00,$00
 
-// sprite 3 / multicolor / color: $06
+// sprite 3 / multicolor  / izquierda frame 2
 sprite3:
 .byte $00,$10,$00,$00,$50,$00,$01,$74
 .byte $00,$01,$54,$00,$01,$54,$00,$01
@@ -31,7 +32,7 @@ sprite3:
 .byte $00,$ea,$00,$03,$ab,$00,$02,$a9
 .byte $00,$00,$88,$00,$00,$80,$00,$86
 
-// sprite 4 / singlecolor / color: $00
+// sprite 4 / singlecolor (mask de sprite 3) / izquierda frame 2
 sprite4:
 .byte $01,$ef,$80,$07,$0f,$c0,$00,$c7
 .byte $e0,$01,$c7,$e0,$00,$03,$e0,$01
@@ -42,7 +43,7 @@ sprite4:
 .byte $00,$00,$00,$02,$b2,$00,$00,$3a
 .byte $00,$00,$18,$00,$01,$c0,$00,$00
 
-// sprite 5 / multicolor / color: $06
+// sprite 5 / multicolor / derecha frame 1
 sprite5:
 .byte $00,$14,$00,$00,$55,$00,$00,$55
 .byte $00,$00,$55,$40,$00,$55,$40,$00
@@ -53,7 +54,7 @@ sprite5:
 .byte $00,$2b,$00,$00,$3a,$00,$00,$9a
 .byte $00,$00,$20,$00,$00,$00,$00,$86
 
-// sprite 6 / singlecolor / color: $00
+// sprite 6 / singlecolor (mask de sprite 5) / derecha frame 1
 sprite6:
 .byte $00,$c7,$00,$01,$b1,$80,$01,$3b
 .byte $80,$03,$80,$00,$03,$99,$80,$03
@@ -64,7 +65,7 @@ sprite6:
 .byte $00,$02,$80,$00,$60,$00,$00,$20
 .byte $c0,$00,$63,$80,$00,$38,$00,$00
 
-// sprite 7 / multicolor / color: $06
+// sprite 7 / multicolor / derecha frame 2
 sprite7:
 .byte $00,$04,$00,$00,$05,$00,$00,$1d
 .byte $40,$00,$15,$40,$00,$15,$40,$00
@@ -75,7 +76,7 @@ sprite7:
 .byte $00,$ab,$00,$00,$ea,$c0,$00,$6a
 .byte $80,$00,$22,$00,$00,$02,$00,$86
 
-// sprite 8 / singlecolor / color: $00
+// sprite 8 / singlecolor (mask de sprite 7) / derecha frame 2
 sprite8:
 .byte $01,$f7,$80,$03,$f0,$e0,$07,$e3
 .byte $00,$07,$e3,$80,$07,$c0,$00,$07
@@ -86,7 +87,7 @@ sprite8:
 .byte $00,$00,$00,$00,$4d,$40,$00,$5c
 .byte $00,$00,$18,$00,$00,$03,$80,$00
 
-// sprite 9 / multicolor / color: $06
+// sprite 9 / multicolor / abajo frame 1
 sprite9:
 .byte $00,$14,$00,$00,$55,$00,$00,$55
 .byte $00,$01,$55,$00,$01,$55,$00,$01
@@ -97,7 +98,7 @@ sprite9:
 .byte $0e,$fb,$00,$06,$eb,$00,$00,$a9
 .byte $00,$00,$a8,$00,$00,$08,$00,$86
 
-// sprite 10 / singlecolor / color: $00
+// sprite 10 / singlecolor (mask de sprite 9) / abajo frame 1
 sprite10:
 .byte $00,$e3,$00,$01,$8d,$80,$01,$dc
 .byte $80,$00,$01,$c0,$01,$99,$c0,$04
@@ -108,7 +109,7 @@ sprite10:
 .byte $00,$60,$00,$00,$a0,$00,$03,$00
 .byte $00,$03,$80,$00,$00,$0e,$00,$00
 
-// sprite 11 / multicolor / color: $06
+// sprite 11 / multicolor / abajo frame 2
 sprite11:
 .byte $00,$14,$00,$00,$55,$00,$00,$55
 .byte $00,$00,$55,$40,$00,$55,$40,$00
@@ -119,7 +120,7 @@ sprite11:
 .byte $00,$af,$b0,$00,$eb,$90,$00,$6a
 .byte $00,$00,$2a,$00,$00,$20,$00,$86
 
-// sprite 12 / singlecolor / color: $00
+// sprite 12 / singlecolor (mask de sprite 11) / abajo frame 2
 sprite12:
 .byte $00,$c7,$00,$01,$b1,$80,$01,$3b
 .byte $80,$03,$80,$00,$03,$99,$80,$03
@@ -130,7 +131,7 @@ sprite12:
 .byte $00,$06,$00,$00,$05,$00,$00,$00
 .byte $c0,$00,$01,$c0,$00,$70,$00,$00
 
-// sprite 13 / multicolor / color: $06
+// sprite 13 / multicolor / arriba frame 1
 sprite13:
 .byte $00,$15,$00,$00,$55,$40,$00,$55
 .byte $40,$00,$55,$40,$00,$55,$40,$00
@@ -141,7 +142,7 @@ sprite13:
 .byte $03,$aa,$80,$01,$aa,$c0,$00,$2a
 .byte $40,$00,$2a,$00,$00,$02,$00,$86
 
-// sprite 14 / singlecolor / color: $00
+// sprite 14 / singlecolor (mask de sprite 13) / arriba frame 1
 sprite14:
 .byte $00,$e3,$c0,$01,$cf,$e0,$01,$bf
 .byte $f0,$03,$ff,$e0,$07,$ff,$e0,$07
@@ -152,7 +153,7 @@ sprite14:
 .byte $00,$00,$00,$00,$00,$00,$00,$c0
 .byte $00,$00,$e0,$00,$00,$03,$80,$00
 
-// sprite 15 / multicolor / color: $06
+// sprite 15 / multicolor / arriba frame 2
 sprite15:
 .byte $00,$54,$00,$01,$55,$00,$01,$55
 .byte $00,$01,$55,$00,$01,$55,$00,$00
@@ -163,7 +164,7 @@ sprite15:
 .byte $02,$aa,$c0,$03,$aa,$40,$01,$a8
 .byte $00,$00,$a8,$00,$00,$80,$00,$86
 
-// sprite 16 / singlecolor / color: $00
+// sprite 16 / singlecolor (mask de sprite 15) / arriba frame 2
 sprite16:
 .byte $03,$c7,$00,$07,$f3,$80,$0f,$fd
 .byte $80,$07,$ff,$c0,$07,$ff,$e0,$0f
