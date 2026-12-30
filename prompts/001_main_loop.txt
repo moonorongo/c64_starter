@@ -1,0 +1,7 @@
+Te presento mi proximo proyecto, el cual es un videojuego para C64. de momento no tengo implementado nada mas que una interrupcion, que setee en una linea arbitraria de raster solo para comprobar que esta funcionando.
+
+mi idea es utilizar esta interrupcion como el game loop, pero no se si es buena idea, o si esta implementada incorrectamente, o si hay ideas mejores.
+
+Te pido un analisis preliminar del codigo, mira si es correcto lo que tengo pensado, y si piensas que hay alguna forma mejor  de implementar el game loop explicamela.
+
+De momento no modifiques codigo, solo analiza y sugiere la mejor opcion

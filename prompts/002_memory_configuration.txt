@@ -1,0 +1,18 @@
+Analiza la configuracion de memoria que esta seteada en el proyecto. Quiero maximizar la cantidad de memoria ram disponible, desactivando KERNAL, BASIC y si es posible tambien CHAR ROM. dime si es correcto lo que esta implementado.
+
+.
+.
+.
+
+Ahora quiero configurar los Bancos del VIC. Decidi que el juego utilice el Banco 1 ($4000–$7FFF), por lo que te pediria que ajustes la macro select_vic_bank_0() de @src/inc/macros/vic.asm para que configure el Banco 1.
+Ademas vas a tener que ajustar las constantes en @src/inc/constants.asm (BASE_VIC y BASE_VIC_BANK) 
+tambien te pediria que renombres la macro a un nombre mas acorde (select_vic_bank_1) y actualices todos los archivos donde se referencie el nombre anterior (creo q solo main.asm, pero por las dudas revisa)
+
+.
+.
+.
+
+perfecto, ahora agregame una grafica con caracteres ascii en @src/inc/macros/vic.asm , dentro del comentario en el que agregue este texto: %Grafico ASCII de memoria aqui% 
+dicha grafica tiene que mostrar resumidamente la memoria disponible, el area utilizada por el VIC2 y el area de registros
+
+

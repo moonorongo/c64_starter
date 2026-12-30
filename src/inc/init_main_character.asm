@@ -27,6 +27,20 @@ lda #SPRITE_CENTER_Y
 sta SPRITE_0_Y
 sta SPRITE_1_Y
 
+// Posicion y estado inicial para la rutina de movimiento/animacion.
+lda #<SPRITE_CENTER_X
+sta main_character_x
+lda #>SPRITE_CENTER_X
+sta main_character_x+1
+lda #SPRITE_CENTER_Y
+sta main_character_y
+
+lda #$00
+sta main_character_move_tick
+sta main_character_anim_tick
+sta main_character_anim_frame
+sta main_character_anim_direction
+
 // X < 256: limpiar bits MSB. Prioridad 0: ambos delante del fondo y
 // el sprite 0 (monocromo) por encima del sprite 1 (multicolor).
 lda #$00

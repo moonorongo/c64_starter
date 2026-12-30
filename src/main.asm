@@ -4,6 +4,7 @@
 #import "inc/constants.asm" 
 #import "inc/pointers.asm" 
 #import "inc/configuration.asm" 
+#import "inc/main_character/main_char_pointers.asm" 
 
 // Linea de raster para el tick de frame: primera linea del borde inferior
 // en PAL (la zona visible termina en la linea 250). 50 Hz.
@@ -28,7 +29,7 @@ main_loop:
   sta last_frame
 
   // codigo sincronizado con el raster
-  #import "inc/read_input.asm"
+  #import "inc/main_character/read_input.asm"
   #import "inc/update_game.asm"
   #import "inc/update_sprites.asm"
   #import "inc/play_music.asm"

@@ -1,0 +1,24 @@
+vamos a implementar el codigo en read_input.asm
+	
+	En este archivo se debera leer la entrada del usuario.
+	De momento solo vamos a implementarlo con teclado (a futuro se implementara el joystick), y se utilizaran las teclas
+
+	W: arriba
+	S: abajo
+	A: izquierda
+	D: Derecha
+	J: Puñetazo
+	K: Salto
+
+	Cuando el usuario pulse una tecla de movimiento (wsad) se debe setear el correspondiente estado de movimiento, que indicara en que direccion debera moverse el personaje.
+	Cuando el usuario pulse J (puñetazo) o K(salto) deberan activarse los correspondientes flags, para indicar que el personaje esta dando un puñetazo o saltando. 
+	estos flags son main_character_status_punch y main_character_status_jump, ambos definidos en pointers.asm
+
+	el estado de movimiento guardalo en la direccion de memoria que esta definida en la constante "main_character_status_movement" definida dentro de pointers.asm
+	guardalo como bits individuales (ej: left=1. right=2, up=4, down=8), ya que necesitaremos a futuro poder detectar combinaciones (ej, up + left) para poder mover mas facilmente al personaje por el laberinto.
+
+	ademas guarda el estado de la animacion, dentro de "main_character_status_animation": guarda el estado como 1 (left), 2(right), 3(up), 4(down). 
+	los estados de la animacion no son combinables, y de momento solo vamos a guardar el estado de la ultima tecla pulsada. Mas adelante refinaremos este codiggo, ya que dependera de si el personaje puede cambiar de direccion o no...
+
+
+	solo a fin de depurar muestra las combinaciones de main_character_status_movement como colores de borde, y main_character_status_animation como colores de fondo

@@ -104,7 +104,7 @@ sty main_character_status_movement
 sty input_previous_movement
 
 // Debug visual: movimiento -> borde, animacion -> fondo
-lda main_character_status_movement
-sta VIC_BACKGROUND_D020
-lda main_character_status_animation
-sta VIC_BACKGROUND_D021
+// lda main_character_status_movement
+// sta VIC_BACKGROUND_D020
+// lda main_character_status_animation
+// sta VIC_BACKGROUND_D021

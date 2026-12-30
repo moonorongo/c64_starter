@@ -1,0 +1,7 @@
+en @src/sprites/main_character.asm hay 2 definiciones de sprite: sprite1 es un sprite monocromo y sprite2 es un sprite multicolor,
+utilizando esos datos necesito que dentro de @src/inc/test.asm implementes el codigo para mostrar en el centro de la pantalla 2 sprites, uno monocromo con los datos de sprite1 y otro multicolor con los datos de sprite2.
+ambos sprites tienen que estar en la misma posicion de pantalla, solo que el monocromo por encima del multicolor.
+el color del sprite monocromo es negro,
+los colores del sprite multicolor son: para el color individual BLANCO, para el multicolor1 AMARILLO, y para el multicolor2 azul.
+utiliza las constantes que ya hemos definido en @src/inc/constants.asm 
+

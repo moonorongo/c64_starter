@@ -1,0 +1,12 @@
+vamos a trabajar sobre src/inc/main_character/animations.asm
+
+aqui quiero implementar la actualizacion de los movimientos del personaje principal, a saber:
+1) si el usuario pulsa las teclas arriba, abajo, izquierda o derecha el personaje se mueve en dichas direcciones
+2) gestionar las animaciones correspondientes, en src/sprites/main_character.asm tienes las definiciones de los sprites, y en los comentarios a que direccion corresponde. 
+Ten en cuenta que el personaje esta compuesto por 2 sprites (por debajo un sprite multicolor, y por encima un sprite monocromo) y que sprite1, sprite3, sprite5... (los impares, vamos) corresponden al sprite multicolor, y sprite2, sprite4, sprite6 ... (los pares) al sprite monocromo
+
+3) las animaciones estan compuestas por 2 frames. cuando el personaje se mueve en una direccion se debe tocar la animacion correspondiente a esa direccion, y cuando el personaje se detiene debe quedar en el frame 1 de la posicion en la que quedo mirando.
+
+4) el avance tiene que ser de 1 pixel cada 2 actualizaciones de pantalla, y la animacion tiene que avanzar cada 8 actualizaciones, intercalando frame 1, frame 2, frame 1 .... 
+
+5) ten en cuenta que el personaje se puede mover por toda la pantalla, gestiona el bit 9 de la posicion X de los sprites utilizados.
